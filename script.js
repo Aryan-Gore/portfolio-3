@@ -151,14 +151,28 @@ if (topBtn) {
 // MOBILE MENU
 // ================================
 
-const hamburger = document.querySelector(".hamburger");
+const menuBtn = document.querySelector(".menu-btn");
 const navLinks = document.querySelector(".nav-links");
 
-if (hamburger && navLinks) {
+if (menuBtn && navLinks) {
 
-    hamburger.addEventListener("click", () => {
+    menuBtn.addEventListener("click", () => {
 
         navLinks.classList.toggle("active");
+
+        const icon = menuBtn.querySelector("i");
+
+        if (navLinks.classList.contains("active")) {
+
+            icon.classList.remove("fa-bars");
+            icon.classList.add("fa-xmark");
+
+        } else {
+
+            icon.classList.remove("fa-xmark");
+            icon.classList.add("fa-bars");
+
+        }
 
     });
 
@@ -168,12 +182,14 @@ if (hamburger && navLinks) {
 
             navLinks.classList.remove("active");
 
+            menuBtn.querySelector("i").classList.remove("fa-xmark");
+            menuBtn.querySelector("i").classList.add("fa-bars");
+
         });
 
     });
 
 }
-
 // ================================
 // ACTIVE NAV LINK
 // ================================

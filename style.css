@@ -256,9 +256,6 @@ transform:translateY(0px);
 /*==========================================
     NAVBAR
 ==========================================*/
-/* ==========================
-NAVBAR
-========================== */
 
 #header{
 
@@ -472,6 +469,7 @@ cursor:pointer;
 
 color:#333;
 
+
 }
 
 /* Scroll */
@@ -549,6 +547,7 @@ display:block;
 display:none;
 
 cursor:pointer;
+
 
 }
 
@@ -2049,4 +2048,80 @@ font-size:15px;
     }
 
 }
+@media (max-width:950px){
 
+    .nav-links{
+
+        position:fixed;
+
+        top:90px;
+
+        right:-100%;
+
+        width:280px;
+
+        height:auto;              /* <-- remove full height */
+
+        display:flex;
+
+        flex-direction:column;
+
+        align-items:flex-start;   /* <-- left align */
+
+        justify-content:flex-start; /* <-- start from top */
+
+        padding:30px;
+
+        gap:10px;
+
+        background:#fff;
+
+        border-radius:24px;
+
+        box-shadow:0 20px 50px rgba(0,0,0,.12);
+
+        transition:.35s;
+
+        z-index:1000;
+    }
+
+    .nav-links.active{
+        right:20px;
+    }
+
+    .nav-links li{
+        width:100%;
+        list-style:none;
+    }
+
+    .nav-links a{
+
+        display:block;
+
+        width:100%;
+
+        padding:14px 18px;
+
+        border-radius:12px;
+
+        font-size:17px;
+
+        color:#555;
+
+        transition:.3s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active{
+
+        background:#f8f1ff;
+
+        color:#c084fc;
+
+    }
+
+    #cursor{
+       display: none;
+    }
+
+}
