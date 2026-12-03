@@ -854,6 +854,7 @@ transform:translateY(-8px);
   width: 100%;
   overflow: hidden;
   padding-top: 10px;
+  padding-bottom: 10px;
 }
  
 .skills-header {
@@ -1456,6 +1457,7 @@ transform:translateY(-8px);
 
 
 .contact-section{
+    margin-top: 10px;
     padding:0px 8%;
 }
 .contact-wrapper{
@@ -1765,9 +1767,10 @@ justify-content:center;
 
 footer{
     
-    padding:35px;
+    margin-top: 15px;
+    padding:5px;
     text-align:center;
-    background:#fff;
+    
     color:#666;
     font-size:16px;
 }
@@ -1912,7 +1915,7 @@ transform:scale(1.05);
 
 .glass-card,
 .about-card,
-.project-card,
+.card,
 .skill,
 .timeline-item,
 .contact-box{
