@@ -682,123 +682,96 @@ loves: ["Design","Code","Creativity"]
 
 
 <section id="contact" class="contact-section">
-
-    <div class="section-title">
-        <h2>Get In Touch</h2>
-       
-    </div>
-
-    <div class="contact-wrapper">
-
-        <!-- LEFT -->
-
-        <div class="contact-left">
-
-
-            <p>
-            Let's Connect Whether you have a project idea, internship opportunity,
-                or simply want to connect, I'd love to hear from you.
-            </p>
-
-            <div class="contact-card">
-
-                <i class="fa-solid fa-envelope"></i>
-
-                <div>
-
-                    <span>Email</span>
-
-                    <h4>aishwarya@email.com</h4>
-
-                </div>
-
-            </div>
-
-            <div class="contact-card">
-
-                <i class="fa-solid fa-phone"></i>
-
-                <div>
-
-                    <span>Phone</span>
-
-                    <h4>+91 XXXXX XXXXX</h4>
-
-                </div>
-
-            </div>
-
-            <div class="contact-card">
-
-                <i class="fa-solid fa-location-dot"></i>
-
-                <div>
-
-                    <span>Location</span>
-
-                    <h4>Indore, India</h4>
-
-                </div>
-
-            </div>
-
-            <div class="social-links">
-
-                <a href="#"><i class="fab fa-github"></i></a>
-
-                <a href="#"><i class="fab fa-linkedin"></i></a>
-
-                <a href="#"><i class="fab fa-whatsapp"></i></a>
-
-                <a href="#"><i class="fab fa-twitter"></i></a>
-
-            </div>
-
+    <div class="container">
+        <div class="section-title">
+            <h2>Get In Touch</h2>
         </div>
 
-        <!-- RIGHT -->
+        <div class="contact-wrapper">
+            <!-- LEFT -->
+            <div class="contact-left">
+                <h3>Let's build something great together</h3>
+               
 
-        <div class="contact-right">
+                <div class="contact-cards">
+                    <a href="mailto:aishwarya@email.com" class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div>
+                            <span>Email</span>
+                            <h4>aishwarya@email.com</h4>
+                        </div>
+                    </a>
 
-            <form id="contact-form">
+                    <a href="tel:+91XXXXXXXXXX" class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <div>
+                            <span>Phone</span>
+                            <h4>+91 XXXXX XXXXX</h4>
+                        </div>
+                    </a>
 
-                <input
-                    type="text"
-                    placeholder="Full Name"
-                    required
-                >
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div>
+                            <span>Location</span>
+                            <h4>Indore, India</h4>
+                        </div>
+                    </div>
+                </div>
 
-                <input
-                    type="email"
-                    placeholder="Email Address"
-                    required
-                >
+                <div class="social-links">
+                    <a href="#" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="#" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" target="_blank" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+                </div>
+            </div>
 
-                <input
-                    type="text"
-                    placeholder="Subject"
-                >
+            <!-- RIGHT -->
+            <div class="contact-right">
+                <form id="contact-form">
+                    <div class="form-row">
+                        <input
+                            type="text"
+                            name="name"
+                            placeholder="Full Name"
+                            required
+                        >
+                        <input
+                            type="email"
+                            name="email"
+                            placeholder="Email Address"
+                            required
+                        >
+                    </div>
 
-                <textarea
-                    rows="6"
-                    placeholder="Tell me about your project..."
-                    required
-                ></textarea>
+                    <input
+                        type="text"
+                        name="subject"
+                        placeholder="Subject"
+                    >
 
-                <button class="send-btn">
+                    <textarea
+                        name="message"
+                        rows="5"
+                        placeholder="Tell me about your project or opportunity..."
+                        required
+                    ></textarea>
 
-                    Send Message
-
-                    <i class="fa-solid fa-arrow-right"></i>
-
-                </button>
-
-            </form>
-
+                    <button type="submit" class="send-btn">
+                        <span>Send Message</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </form>
+            </div>
         </div>
-
     </div>
-
 </section>
 <footer>
 
