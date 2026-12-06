@@ -429,3 +429,143 @@ document.getElementById("status").innerHTML="❌ Something went wrong.";
         });
     }
 });
+
+
+(function () {
+  const DEVICON = 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/';
+  const dev = (slug) => `${DEVICON}${slug}/${slug}-original.svg`;
+
+  // The first 9 are shown (3 x 3). The rest slowly swap in over time.
+  // EDIT THIS LIST to match your own skills. name = label on the back, src = logo.
+  const techs = [
+    { name: 'HTML5',        src: dev('html5') },
+    { name: 'CSS3',         src: dev('css3') },
+    { name: 'JavaScript',   src: dev('javascript') },
+    { name: 'React',        src: dev('react') },
+    { name: 'Figma',        src: dev('figma') },
+    { name: 'Bootstrap',    src: dev('bootstrap') },
+    { name: 'Tailwind CSS', src: dev('tailwindcss') },
+    { name: 'Git',          src: dev('git') },
+    { name: 'Python',       src: dev('python') },
+    // --- swap-in pool ---
+    { name: 'Java',         src: dev('java') },
+    { name: 'Node.js',      src: dev('nodejs') },
+    { name: 'MySQL',        src: dev('mysql') },
+    { name: 'MongoDB',      src: dev('mongodb') },
+    { name: 'GitHub',       src: dev('github') },
+    { name: 'TypeScript',   src: dev('typescript') },
+    { name: 'Firebase',     src: dev('firebase') },
+    { name: 'VS Code',      src: dev('vscode') },
+    { name: 'C++',          src: dev('cplusplus') }
+  ];
+
+  const COUNT = 9;
+  const SWAP_EVERY_MS = 3500;
+  const TILT_DEG = 8;            // max tilt towards the cursor
+  const GLOW_RADIUS = 260;       // how far (px) the cursor lights up nearby tiles
+  const GLOW_STRENGTH = 0.35;    // max purple glow on a tile (0 - 1)
+
+  const field = document.getElementById('techField');
+  if (!field) return;
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const shown = techs.slice(0, COUNT);
+  const pool  = techs.slice(COUNT);
+
+  function setTech(box, tech) {
+    box._tech = tech;
+    box.dataset.name = tech.name;
+    const imgs = box.querySelectorAll('img');          // [0] front (grey), [1] back (colour)
+    imgs[0].src = tech.src;  imgs[0].alt = '';
+    imgs[1].src = tech.src;  imgs[1].alt = tech.name;
+    box.querySelector('.tech-name').textContent = tech.name;
+  }
+
+  shown.forEach((tech, i) => {
+    const box = document.createElement('div');
+    box.className = 'tech-box';
+    box.style.setProperty('--in', (i * 0.06).toFixed(2) + 's');
+    box.innerHTML =
+      '<div class="tech-inner">' +
+        '<div class="tech-face tech-front"><img alt="" loading="lazy"></div>' +
+        '<div class="tech-face tech-back"><img alt="" loading="lazy"><span class="tech-name"></span></div>' +
+      '</div>';
+    setTech(box, tech);
+
+    // tap to flip on touch devices
+    box.addEventListener('click', () => box.classList.toggle('flipped'));
+    field.appendChild(box);
+  });
+
+  // Every few seconds, fade one idle box's logo out and a new one in,
+  // so all techs get shown without making the grid bigger.
+  if (pool.length && !reduceMotion) {
+    setInterval(() => {
+      const idle = [...field.children].filter(
+        (b) => !b.matches(':hover') && !b.classList.contains('flipped')
+      );
+      if (!idle.length) return;
+      const box = idle[Math.floor(Math.random() * idle.length)];
+      const next = pool[0];
+      const pre = new Image();                       // preload so it never pops in
+      pre.onload = () => {
+        pool.shift();
+        pool.push(box._tech);
+        const mono = box.querySelector('.tech-front img');
+        mono.classList.add('swap');
+        setTimeout(() => { setTech(box, next); mono.classList.remove('swap'); }, 320);
+      };
+      pre.onerror = () => pool.push(pool.shift());   // skip a logo that fails to load
+      pre.src = next.src;
+    }, SWAP_EVERY_MS);
+  }
+
+  // Cursor effects: grid spotlight + tile glow + tilt on the hovered tile.
+  if (!reduceMotion) {
+    const zone = field.closest('section') || document.body;
+    let px = 0, py = 0, raf = 0;
+
+    function paint() {
+      raf = 0;
+      const fr = field.getBoundingClientRect();
+      field.style.setProperty('--mx', (px - fr.left) + 'px');
+      field.style.setProperty('--my', (py - fr.top) + 'px');
+
+      const under = document.elementFromPoint(px, py);
+      const hovered = under && under.closest ? under.closest('.tech-box') : null;
+
+      for (const box of field.children) {
+        const r = box.getBoundingClientRect();
+        const lx = px - r.left, ly = py - r.top;
+        const d = Math.hypot(lx - r.width / 2, ly - r.height / 2);
+        box.style.setProperty('--tx', lx + 'px');
+        box.style.setProperty('--ty', ly + 'px');
+        box.style.setProperty('--ta', Math.max(0, GLOW_STRENGTH * (1 - d / GLOW_RADIUS)).toFixed(3));
+
+        if (box === hovered) {
+          const nx = lx / r.width - 0.5, ny = ly / r.height - 0.5;
+          box.style.transform =
+            `perspective(700px) rotateX(${(-ny * TILT_DEG * 2).toFixed(2)}deg) ` +
+            `rotateY(${(nx * TILT_DEG * 2).toFixed(2)}deg) scale(1.04)`;
+        } else {
+          box.style.transform = '';
+        }
+      }
+    }
+
+    zone.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') return;
+      px = e.clientX; py = e.clientY;
+      if (!raf) raf = requestAnimationFrame(paint);
+    });
+
+    zone.addEventListener('pointerleave', () => {
+      field.style.removeProperty('--mx');
+      field.style.removeProperty('--my');
+      for (const box of field.children) {
+        box.style.removeProperty('--ta');
+        box.style.transform = '';
+      }
+    });
+  }
+})();
